@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Really Sorry ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #f8bbd0, #f48fb1, #f06292, #ec407a);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-heart {
+            position: fixed;
+            font-size: 1.8rem;
+            opacity: 0.2;
+            animation: floatAround 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatAround {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(80px, -80px) rotate(45deg); }
+            50% { transform: translate(150px, 40px) rotate(90deg); }
+            75% { transform: translate(-40px, -60px) rotate(135deg); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px 40px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(236, 64, 122, 0.2);
+            max-width: 600px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 10;
+            animation: floatIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        #mainText {
+            font-size: 2.2rem;
+            color: #880e4f;
+            margin-bottom: 40px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 768px) {
+            #mainText { font-size: 1.7rem; }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 120px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .buttons {
+                flex-direction: column;
+                min-height: 180px;
+            }
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 1.1rem;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            outline: none;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ec407a, #d81b60);
+            color: white;
+            z-index: 5;
+        }
+
+        #yesBtn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.3);
+        }
+
+        #noBtn {
+            background: #ffffff;
+            color: #ad1457;
+            border: 2px solid #f8bbd0;
+            position: absolute;
+            z-index: 10;
+        }
+
+        #emojiContainer {
+            font-size: 2.5rem;
+            margin-top: 25px;
+            animation: bounce 1.2s ease infinite;
+            letter-spacing: 6px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .hidden { display: none; }
+
+        .heart {
+            position: fixed;
+            font-size: 2rem;
+            animation: floatUp 3.5s ease-in-out forwards;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(-800px) rotate(360deg); }
+        }
+
+        .shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        #clickCount {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: #ad1457;
+            font-weight: 500;
+            min-height: 24px;
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #ec407a;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkleAnim 0.8s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes sparkleAnim {
+            0% { opacity: 1; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0; transform: scale(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-heart" style="top: 15%; left: 12%;">❤️</div>
+    <div class="bg-heart" style="top: 75%; left: 82%;">💖</div>
+    <div class="bg-heart" style="top: 25%; left: 80%;">💕</div>
+    <div class="bg-heart" style="top: 65%; left: 18%;">💗</div>
+
+    <div class="container">
+        <div id="mainText">Hey Booboo <br>Will you forgive me?</div>
+        <div class="buttons">
+            <button id="yesBtn">Okay, I forgive you ✨</button>
+            <button id="noBtn">No, still angry</button>
+        </div>
+        <div id="clickCount"></div>
+        <div id="emojiContainer" class="hidden"></div>
+    </div>
+
+    <script>
+        const mainText = document.getElementById('mainText');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const emojiContainer = document.getElementById('emojiContainer');
+        const clickCount = document.getElementById('clickCount');
+        const buttonsContainer = document.querySelector('.buttons');
+
+        const sorryMessages = [
+            "I promise I'll never do it again 😢",
+            "You genuinely mean the world to me 🌍",
+            "I can't stop thinking about how sorry I am 🥺",
+            "Please give me another chance 🙏",
+            "I'll do anything to make it up to you ✨",
+            "You're the most important person to me 💕",
+            "I really messed up, but I love you so much 🤍",
+            "I promise to be better for you 🌟",
+            "Forgive me? I'll buy you your favorite treats 🍦",
+            "Pretty please with a cherry on top? 🍒"
+        ];
+
+        let currentMessageIndex = 0;
+        let noClickCount = 0;
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+        function createSparkle(x, y) {
+            for (let i = 0; i < 4; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = x + (Math.random() - 0.5) * 40 + 'px';
+                sparkle.style.top = y + (Math.random() - 0.5) * 40 + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 800);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['❤️', '💖', '💕', '✨', '🤍'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = window.innerHeight + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3500);
+        }
+
+        function moveNoButton() {
+            const rect = buttonsContainer.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            const maxX = rect.width - btnRect.width - 10;
+            const maxY = rect.height - btnRect.height - 10;
+            
+            const newX = Math.max(10, Math.random() * maxX);
+            const newY = Math.max(10, Math.random() * maxY);
+            
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+            
+            createSparkle(btnRect.left + btnRect.width/2, btnRect.top + btnRect.height/2);
+            
+            noClickCount++;
+            const newScale = Math.max(0.4, 1 - (noClickCount * 0.08));
+            noBtn.style.transform = `scale(${newScale})`;
+        }
+
+        function initNoButton() {
+            noBtn.style.position = 'relative';
+            noBtn.style.left = '0px';
+            noBtn.style.top = '0px';
+            noBtn.style.transform = 'scale(1)';
+            noClickCount = 0;
+        }
+
+        initNoButton();
+
+        if (!isMobile) {
+            noBtn.addEventListener('mouseenter', function() {
+                moveNoButton();
+                currentMessageIndex = (currentMessageIndex + 1) % sorryMessages.length;
+                mainText.innerHTML = sorryMessages[currentMessageIndex];
+                mainText.classList.add('shake');
+                setTimeout(() => mainText.classList.remove('shake'), 400);
+                
+                clickCount.innerHTML = `Attempts: ${noClickCount} 🥺`;
+                createHeart();
+            });
+        }
+
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            moveNoButton();
+            currentMessageIndex = (currentMessageIndex + 1) % sorryMessages.length;
+            mainText.innerHTML = sorryMessages[currentMessageIndex];
+            
+            mainText.classList.add('shake');
+            setTimeout(() => mainText.classList.remove('shake'), 400);
+
+            clickCount.innerHTML = `Attempts: ${noClickCount} 🥺`;
+            createHeart();
+        });
+
+        yesBtn.addEventListener('click', function() {
+            mainText.innerHTML = "Yay! Thank you for forgiving me! 🥰✨";
+            emojiContainer.innerHTML = "💖✨🫶🤍🥳🌸";
+            emojiContainer.classList.remove('hidden');
+            clickCount.innerHTML = "I appreciate you so much! ❤️ Sending you all my love and hugs! 💌";
+            buttonsContainer.style.display = 'none';
+
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => createHeart(), i * 120);
+            }
+
+            document.body.style.background = 'linear-gradient(-45deg, #f48fb1, #f06292, #ec407a, #d81b60)';
+        });
+
+        setInterval(() => {
+            if (noClickCount > 2 && buttonsContainer.style.display !== 'none') {
+                yesBtn.style.transform = `scale(${1 + (noClickCount * 0.04)})`;
+            }
+        }, 100);
+    </script>
+</body>
+</html>
